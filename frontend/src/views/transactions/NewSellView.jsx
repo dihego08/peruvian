@@ -153,7 +153,7 @@ export default function NewSellView() {
     setSearchResults(searchResults.map(item => {
       if (item.id === id) {
         const updatedItem = { ...item, [field]: value };
-        
+
         // Handle prepending 'SERVICIO DE CONFECCIÓN ' when type changes to Servicio
         if (field === 'edit_tipo') {
           if (value === 'Servicio' && !updatedItem.edit_name.startsWith('SERVICIO DE CONFECCIÓN ')) {
@@ -162,7 +162,7 @@ export default function NewSellView() {
             updatedItem.edit_name = updatedItem.edit_name.replace('SERVICIO DE CONFECCIÓN ', '');
           }
         }
-        
+
         return updatedItem;
       }
       return item;

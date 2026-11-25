@@ -59,7 +59,7 @@ export default function EditSellView() {
     try {
       const res = await api.get(`/transactions/sells/${encodeURIComponent(codigoVenta)}`);
       const { cabecera, detalle } = res.data;
-      
+      console.log(cabecera.incluye_igv);
       setFormData(prev => ({
         ...prev,
         person_id: cabecera.id_person || '',
@@ -67,7 +67,7 @@ export default function EditSellView() {
         discount: cabecera.descuento || 0,
         detraccion: cabecera.detraccion || 'no',
         detraccion_p: cabecera.detraccion_p || 0,
-        incluye_igv: cabecera.incluye_igv || '1',
+        incluye_igv: cabecera.incluye_igv,
         tipo_documento: cabecera.tipo_documento || '2',
         fecha_emision: cabecera.fecha_emision ? cabecera.fecha_emision.slice(0, 10) : prev.fecha_emision,
         fecha_vencimiento: cabecera.fecha_vencimiento ? cabecera.fecha_vencimiento.slice(0, 10) : prev.fecha_vencimiento,
@@ -191,7 +191,7 @@ export default function EditSellView() {
     setSearchResults(searchResults.map(item => {
       if (item.id === id) {
         const updatedItem = { ...item, [field]: value };
-        
+
         // Handle prepending 'SERVICIO DE CONFECCIÓN ' when type changes to Servicio
         if (field === 'edit_tipo') {
           if (value === 'Servicio' && !updatedItem.edit_name.startsWith('SERVICIO DE CONFECCIÓN ')) {
@@ -200,7 +200,7 @@ export default function EditSellView() {
             updatedItem.edit_name = updatedItem.edit_name.replace('SERVICIO DE CONFECCIÓN ', '');
           }
         }
-        
+
         return updatedItem;
       }
       return item;
@@ -293,7 +293,7 @@ export default function EditSellView() {
         codigo_producto: item.code,
         unidad_label: unidadesSunat.find(u => u.codigo === item.unidad)?.unidad || '',
         pedido: item.pedido,
-        tipo: item.name,
+        tipo: item.tipo,
       }))
     };
 
@@ -335,19 +335,19 @@ export default function EditSellView() {
 
       {/* Search Bar */}
       {formData.envio_sunat != 1 && (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-        <h2 className="text-lg font-bold text-gray-800 mb-4">Buscar Producto</h2>
-        <form onSubmit={handleSearch} className="flex gap-3">
-          <input
-            type="text"
-            className="flex-1 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2.5 border"
-            placeholder="Escribe el nombre o código del producto..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-          <button type="submit" className="bg-gray-800 text-white px-6 py-2.5 rounded-md hover:bg-gray-700 shadow-sm font-medium transition-colors">Buscar</button>
-        </form>
-      </div>
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <h2 className="text-lg font-bold text-gray-800 mb-4">Buscar Producto</h2>
+          <form onSubmit={handleSearch} className="flex gap-3">
+            <input
+              type="text"
+              className="flex-1 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2.5 border"
+              placeholder="Escribe el nombre o código del producto..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            <button type="submit" className="bg-gray-800 text-white px-6 py-2.5 rounded-md hover:bg-gray-700 shadow-sm font-medium transition-colors">Buscar</button>
+          </form>
+        </div>
       )}
 
       {/* Search Results Grid (Editable before adding) */}
@@ -445,9 +445,9 @@ export default function EditSellView() {
                     </td>
                     <td className="p-3 font-mono text-gray-600">{item.code}</td>
                     <td className="p-3 text-gray-600">{item.pedido}</td>
-                    <td className="p-3 font-medium truncate max-w-xs">
+                    <td className="p-3 font-medium max-w-xs" style={{ whiteSpace: 'break-spaces' }}>
                       {item.tipo === 'Servicio' ? <span className="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-md mr-2">Servicio</span> : ''}
-                      {item.name}
+                      {item.tipo}
                     </td>
                     <td className="p-3 text-right">S/ {item.price_unit.toFixed(4)}</td>
                     <td className="p-3 text-right">S/ {item.price_bordado.toFixed(2)}</td>
@@ -456,9 +456,9 @@ export default function EditSellView() {
                     </td>
                     <td className="p-3 text-center">
                       {formData.envio_sunat != 1 && (
-                      <button onClick={() => removeFromCart(item.id)} className="text-gray-500 hover:text-red-600 hover:bg-red-50 transition-colors rounded-md p-1.5 flex items-center justify-center mx-auto">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-                      </button>
+                        <button onClick={() => removeFromCart(item.id)} className="text-gray-500 hover:text-red-600 hover:bg-red-50 transition-colors rounded-md p-1.5 flex items-center justify-center mx-auto">
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                        </button>
                       )}
                     </td>
                   </tr>
@@ -638,12 +638,12 @@ export default function EditSellView() {
                   Volver
                 </button>
                 {formData.envio_sunat != 1 && (
-                <button
-                  onClick={handleSubmit}
-                  className="w-2/3 bg-blue-600 text-white font-medium py-2.5 rounded-md hover:bg-blue-700 shadow-sm transition-colors text-sm"
-                >
-                  Actualizar Venta
-                </button>
+                  <button
+                    onClick={handleSubmit}
+                    className="w-2/3 bg-blue-600 text-white font-medium py-2.5 rounded-md hover:bg-blue-700 shadow-sm transition-colors text-sm"
+                  >
+                    Actualizar Venta
+                  </button>
                 )}
               </div>
             </div>
