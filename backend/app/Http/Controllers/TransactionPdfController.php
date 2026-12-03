@@ -198,7 +198,7 @@ class TransactionPdfController extends Controller
             . $tablaCredito
             . '<div style="border: solid 1px; border-radius: 10px; padding: 10px; width: 100%; margin-top: 20px; font-size: 11px; box-sizing: border-box;">'
             . '<p><strong>DATOS BANCARIOS (M.N. SOLES):</strong></p>'
-            . '<div style="width: 100%; margin-top: 5px;"><span style="display: block;"><strong>CTA. CTE BANCO DE CREDITO DEL PERÚ: </strong> 2152497862044  /  C.C.I: 00221500249786204421</span></div>'
+            . '<div style="width: 100%; margin-top: 5px;"><span style="display: block;"><strong>CTA. CTE BANCO DE CREDITO DEL PERÚ: </strong> 2159961960073  /  C.C.I: 00221500996196007329</span></div>'
             . '<div style="width: 100%; margin-top: 5px;"><span style="display: block;"><strong>CTA. AHORROS BANCO CONTINENTAL: </strong> 0011-0222-0200690076  /  C.C.I.: 011-222-000200690076-71</span></div>'
             . '<div style="width: 100%; margin-top: 5px;"><span style="display: block;"><strong>CTA. CORRIENTE DETRACCIONES BANCO DE LA NACIÓN: </strong> 00-101-180476.</span> Detracción (10.00%): S/' . $cabecera->detraccion_p . '</div>'
             . '</div>'
